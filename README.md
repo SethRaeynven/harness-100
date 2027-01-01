@@ -130,3 +130,24 @@ Map<String, List<Post>> postsByUser = postRepo.findByUserIdIn(ids)
 ### Detect N+1 in dev
 Enable Hibernate statistics and watch for `PrepareStatement` count exceeding expected.
 We also have an `@NPlusOneDetector` aspect — look for it in `dev` profile logs.
+
+
+## OpenAPI
+
+harness-100 auto-generates an OpenAPI 3.0 spec from code annotations.
+
+### Spec Endpoint
+- Local: `http://localhost:8080/v3/api-docs`
+- Prod: `https://harness-100.example.com/v3/api-docs`
+
+### Swagger UI
+- Local: `http://localhost:8080/swagger-ui.html`
+
+### Generate client
+```bash
+# Python
+openapi-generator-cli generate -i v3/api-docs -g python -o sdk/python
+
+# TypeScript
+openapi-generator-cli generate -i v3/api-docs -g typescript-fetch -o sdk/ts
+```
